@@ -1,0 +1,22 @@
+import streamlit as st
+
+st.title("Student Help Chatbot")
+
+user_input = st.text_input("You:")
+
+def chatbot_response(text):
+    text = text.lower()
+
+    if "hello" in text:
+        return "Hello! How can I help you?"
+    elif "course" in text:
+        return "We offer BBA, BCA, BCom and MBA."
+    elif "exam" in text:
+        return "Exams happen at the end of the semester."
+    elif "bye" in text:
+        return "Goodbye!"
+    else:
+        return "Sorry, I didn't understand."
+
+if user_input:
+    st.write(chatbot_response(user_input))
